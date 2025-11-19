@@ -3,7 +3,7 @@
 
 <head>
     <meta charset="utf-8" />
-    <title>Cardig TPS Online</title>
+    <title>{{ env('APP_NAME') }}</title>
     <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" name="viewport" />
     <meta content="" name="description" />
     <meta content="" name="author" />
@@ -27,7 +27,15 @@
 
             <div class="login-cover">
                 @php
-                    $bg_array = ['login-bg-19', 'login-bg-20', 'login-bg-21', 'login-bg-22', 'login-bg-23', 'login-bg-24', 'login-bg-25'];
+                    $bg_array = [
+                        'login-bg-19',
+                        'login-bg-20',
+                        'login-bg-21',
+                        'login-bg-22',
+                        'login-bg-23',
+                        'login-bg-24',
+                        'login-bg-25',
+                    ];
                     $bg = $bg_array[array_rand($bg_array, 1)];
                 @endphp
                 <div class="login-cover-img"
@@ -42,7 +50,7 @@
                 <div class="login-header d-none d-sm-block">
                     <div class="brand">
                         <div class="d-flex align-items-center">
-                            <img class="image" src="{{ asset('assets/img/cen_full.png') }}"
+                            <img class="image" src="{{ asset('assets/img/') }}/{{ env('LOGO') }}" alt=""
                                 style="width:350px;height:120px;padding:2px;">
                         </div>
                     </div>
