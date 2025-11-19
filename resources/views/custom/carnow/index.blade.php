@@ -31,14 +31,12 @@
                                 class="fa fa-redo"></i></a>
                         <a href="javascript:;" class="btn btn-xs btn-icon btn-warning" data-toggle="panel-collapse"><i
                                 class="fa fa-minus"></i></a>
-                        <a href="javascript:;" class="btn btn-xs btn-icon btn-danger" data-toggle="panel-remove"><i
-                                class="fa fa-times"></i></a>
                     </div>
                 </div>
                 <div class="panel-body">
                     <div class="modal-content">
                         <div class="table-responsive">
-                            <table id="myTable" class="table table-striped table-bordered align-middle display nowrap"
+                            <table id="myTable" class="table table-striped table-bordered align-middle display nowrap compact"
                                 style="width: 100%">
                             </table>
                         </div>
@@ -51,15 +49,20 @@
       @endsection
 
 @push('js')
-    <script src="{{ asset('/assets/plugins/datatables.net/js/jquery.dataTables.min.js') }}"></script>
-    <script src="{{ asset('/assets/plugins/datatables.net-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('/assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js') }}"></script>
-    <script src="{{ asset('/assets/plugins/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js') }}"></script>
-    <script src="{{ asset('/assets/plugins/moment/min/moment.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/datatables.net/js/jquery.dataTables.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/datatables.net-bs4/js/dataTables.bootstrap4.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/datatables.net-responsive/js/dataTables.responsive.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/datatables.net-responsive-bs4/js/responsive.bootstrap4.min.js') }}"></script>
+    <script src="{{ asset('assets/plugins/moment/min/moment.min.js') }}"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
     <script>
+        let tbl;
         $(document).ready(function() {
             let dInOut = {{ Js::from(route('carrent-now')) }};
-            let tbl = $('#myTable').DataTable({
+            // console.log(dInOut)
+                tbl = $('#myTable').DataTable({
+                            pageLength: 200,
                             responsive: false,
                             serverSide: true,
                             processing: true,
@@ -104,17 +107,55 @@
                 }
             })
         });
+
+        $('#export-excel').on('click',function(a){
+                const headers = [];
+                const data = [];
+                $('#myTable thead th').each(function () {
+                    headers.push($(this).text().trim());
+                });
+
+                data.push(headers); // tambahkan header sebagai baris pertama
+                // const jsonData = tbl.rows({ search: 'applied' }).data().toArray();
+                
+                
+                // Ambil data dari DataTables
+                tbl.rows({ search: 'applied' }).every(function () {
+                    const rowNode = this.node(); // Ambil node DOM barisnya
+                    const row = [];
+                    $(rowNode).find('td').each(function () {
+                        row.push($(this).text().trim());
+                    });
+                    data.push(row);
+                });
+                    // Buat worksheet dan workbook
+                    const worksheet = XLSX.utils.aoa_to_sheet(data);
+                    const workbook = XLSX.utils.book_new();
+                    XLSX.utils.book_append_sheet(workbook, worksheet, "Data");
+
+                    // Simpan file Excel
+                    XLSX.writeFile(workbook, "current_now.xlsx");
+            })
+    
     </script>
+    
 @endpush
 
 @push('css')
-    <link href="{{ asset('/assets/plugins/datatables.net-bs4/css/dataTables.bootstrap4.min.css') }}" rel="stylesheet" />
-    <link href="{{ asset('/assets/plugins/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css') }}"
+    <link href="{{ asset('assets/plugins/datatables.net-bs4/css/dataTables.bootstrap4.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/plugins/datatables.net-responsive-bs4/css/responsive.bootstrap4.min.css') }}"
         rel="stylesheet" />
-    <link href="{{ asset('/assets/plugins/bootstrap-daterangepicker/daterangepicker.css') }}" rel="stylesheet" />
-    <link href="{{ asset('/assets/plugins/bootstrap-datepicker/dist/css/bootstrap-datepicker.css') }}" rel="stylesheet" />
-    <link href="{{ asset('/assets/plugins/select2/dist/css/select2.min.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/plugins/bootstrap-daterangepicker/daterangepicker.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/plugins/bootstrap-datepicker/dist/css/bootstrap-datepicker.css') }}" rel="stylesheet" />
+    <link href="{{ asset('assets/plugins/select2/dist/css/select2.min.css') }}" rel="stylesheet" />
     <style type="text/css">
+        #myTable tbody tr {
+            height: 20px; /* tinggi tetap */
+            font-size: 12px; /* perkecil ukuran teks */
+        }
+        #myTable tbody td {
+            padding: 4px 8px; /* sesuaikan padding */
+        }
         .modal-loader {
             background: rgba(255, 255, 255, 0.85);
             position: absolute;

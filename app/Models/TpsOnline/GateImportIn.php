@@ -6,6 +6,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Rennokki\QueryCache\Traits\QueryCacheable;
 use App\Models\TpsOnline\AutoPenegahan;
+use App\Models\TpsOnline\GateImpSebagian;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class GateImportIn extends Model
@@ -24,5 +25,9 @@ class GateImportIn extends Model
     public function tegah(): HasOne
     {
         return $this->hasOne(AutoPenegahan::class,'no_bl_awb', 'no_bl_awb');
+    }
+    public function sebagian(): HasOne
+    {
+        return $this->hasOne(GateImpSebagian::class,'no_bl_awb', 'no_bl_awb');
     }
 }
