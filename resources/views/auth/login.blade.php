@@ -42,8 +42,8 @@
                 <div class="login-header d-none d-sm-block">
                     <div class="brand">
                         <div class="d-flex align-items-center">
-                            <img class="image" src="{{ asset('assets/img/cen_full.png') }}"
-                                style="width:350px;height:120px;padding:2px;">
+                            <!-- <img class="image" src="{{ asset('assets/img/cen_full.png') }}"
+                                style="width:350px;height:120px;padding:2px;"> -->
                         </div>
                     </div>
                 </div>
