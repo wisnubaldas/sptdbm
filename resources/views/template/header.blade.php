@@ -1,7 +1,7 @@
 <div id="header" class="app-header">
 
     <div class="navbar-header">
-        <a href="#" class="navbar-brand"><span class="navbar-logo"></span> <b>Cardig Express </b> &nbsp;Nusantara</a>
+        <a href="#" class="navbar-brand"><span class="navbar-logo"></span> {{ env('APP_PT') }}</a>
         <button type="button" class="navbar-mobile-toggler" data-toggle="app-sidebar-mobile">
             <span class="icon-bar"></span>
             <span class="icon-bar"></span>
@@ -31,7 +31,8 @@
                         <i class="fa fa-bug media-object bg-gray-500"></i>
                     </div>
                     <div class="media-body">
-                        <h6 class="media-heading">Server Error Reports <i class="fa fa-exclamation-circle text-danger"></i></h6>
+                        <h6 class="media-heading">Server Error Reports <i
+                                class="fa fa-exclamation-circle text-danger"></i></h6>
                         <div class="text-muted fs-10px">3 minutes ago</div>
                     </div>
                 </a>
@@ -83,15 +84,16 @@
         </div>
         <div class="navbar-item navbar-user dropdown">
             <a href="#" class="navbar-link dropdown-toggle d-flex align-items-center" data-bs-toggle="dropdown">
-                <img src="{{asset('/assets/img/user/user-13.jpg')}}" alt="" />
+                <img src="{{ asset('/assets/img/user/user-13.jpg') }}" alt="" />
                 <span>
-                    <span class="d-none d-md-inline">{{Auth()->user()->name}}</span>
+                    <span class="d-none d-md-inline">{{ Auth()->user()->name }}</span>
                     <b class="caret"></b>
                 </span>
             </a>
             <div class="dropdown-menu dropdown-menu-end me-1">
                 <a href="javascript:;" class="dropdown-item">Edit Profile</a>
-                <a href="javascript:;" class="dropdown-item"><span class="badge bg-danger float-end rounded-pill">2</span> Inbox</a>
+                <a href="javascript:;" class="dropdown-item"><span
+                        class="badge bg-danger float-end rounded-pill">2</span> Inbox</a>
                 <a href="javascript:;" class="dropdown-item">Calendar</a>
                 <a href="javascript:;" class="dropdown-item">Setting</a>
                 <div class="dropdown-divider"></div>
